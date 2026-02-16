@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Buyer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Outfit:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1954073115196305');
+    fbq('track', 'PageView');
+    </script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1954073115196305&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+  
+  <style>
+    * { box-sizing: border-box; }
+    
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'Outfit', sans-serif; }
+    
+    html, body { height: 100%; margin: 0; }
+    
+    .smooth-scroll { scroll-behavior: smooth; }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    @keyframes grow {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @keyframes pulse-ring {
+      0% { transform: scale(0.8); opacity: 1; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+    
+    .animate-float { animation: float 6s ease-in-out infinite; }
+    .animate-grow { animation: grow 1s ease-out forwards; }
+    .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+    
+    .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.2s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.3s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.4s; opacity: 0; }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #2d5a3d 0%, #4a7c59 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .blob {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+      animation: morph 8s ease-in-out infinite;
+    }
+    .img_style {
+      width: 128px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    
+    @keyframes morph {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    }
+    
+    .tree-line {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: draw 3s ease forwards;
+    }
+    
+    @keyframes draw {
+      to { stroke-dashoffset: 0; }
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: {
+              50: '#fefdfb',
+              100: '#fdf8f0',
+              200: '#f9edd8',
+              300: '#f3dfc0',
+              400: '#e8c99a',
+              500: '#d4a574',
+            },
+            forest: {
+              50: '#f0f7f2',
+              100: '#d9ebe0',
+              200: '#b5d7c4',
+              300: '#8bbfa1',
+              400: '#5fa37c',
+              500: '#4a7c59',
+              600: '#2d5a3d',
+              700: '#1e4029',
+              800: '#142b1c',
+              900: '#0a1610',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body smooth-scroll">
+  <div id="app-wrapper" class="w-full h-full overflow-auto bg-sand-50"><!-- Navigation -->
+   <nav class="fixed top-0 left-0 right-0 z-50 bg-sand-50/90 backdrop-blur-md border-b border-sand-200">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+        <img class="img_style" src="logo.png" />
+      <!-- <div class="w-10 h-10 rounded-full bg-forest-500 flex items-center justify-center">
+       <svg class="w-6 h-6 text-sand-50" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C9.5 2 7.5 4 7.5 6.5c0 1.5.7 2.9 1.8 3.8L12 22l2.7-11.7c1.1-.9 1.8-2.3 1.8-3.8C16.5 4 14.5 2 12 2zm0 7c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+       </svg>
+      </div><span class="font-display font-semibold text-forest-700 text-lg"></span> -->
+     </div>
+     <div class="hidden md:flex items-center gap-8"><a href="#inicio" class="text-forest-600 hover:text-forest-500 transition-colors font-medium">Inicio</a> <a href="#servicios" class="text-forest-600 hover:text-forest-500 transition-colors font-medium">Servicios</a> <a href="#proceso" class="text-forest-600 hover:text-forest-500 transition-colors font-medium">Proceso</a> <a href="#contacto" class="bg-forest-500 text-sand-50 px-5 py-2.5 rounded-full hover:bg-forest-600 transition-all font-medium">Contactar</a>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section id="inicio" class="min-h-screen flex items-center relative overflow-hidden pt-20"><!-- Background decorations -->
+    <div class="absolute top-20 right-0 w-96 h-96 bg-forest-100 blob opacity-50"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 bg-sand-200 blob opacity-60"></div>
+    <div class="max-w-6xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center relative z-10">
+     <div class="animate-fade-in-up"><span class="inline-block bg-forest-100 text-forest-600 px-4 py-2 rounded-full text-sm font-medium mb-6"> 🌱 Media Buyer &amp; Growth Specialist </span>
+      <h1 id="hero-title" class="font-display text-5xl md:text-6xl lg:text-7xl font-bold text-forest-700 leading-tight mb-6">Hago crecer tu <span class="gradient-text">negocio</span></h1>
+      <p id="hero-subtitle" class="text-xl text-forest-600 font-medium mb-4">Especialista en campañas de redes sociales</p>
+      <p id="hero-description" class="text-lg text-forest-500/80 mb-8 max-w-lg leading-relaxed">Transformo pequeñas semillas en grandes árboles. Tus proyectos merecen crecer con estrategias de marketing digital que generan resultados reales.</p>
+      <div class="flex flex-wrap gap-4"><a href="#contacto" class="group bg-forest-500 text-sand-50 px-8 py-4 rounded-full font-semibold hover:bg-forest-600 transition-all inline-flex items-center gap-2"> Empezar a crecer 
+        <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+        </svg></a> <a href="#proceso" class="border-2 border-forest-300 text-forest-600 px-8 py-4 rounded-full font-semibold hover:bg-forest-50 transition-all"> Ver mi proceso </a>
+      </div>
+     </div><!-- Hero Illustration - Tree Growth -->
+     <div class="relative flex justify-center items-center animate-float">
+      <svg viewbox="0 0 400 400" class="w-full max-w-md"><!-- Ground --> <ellipse cx="200" cy="350" rx="120" ry="20" fill="#e8c99a" opacity="0.6" /> <!-- Trunk --> <path class="tree-line" d="M200 350 L200 200" stroke="#8b6914" stroke-width="20" stroke-linecap="round" fill="none" /> <!-- Branches --> <path class="tree-line" d="M200 250 Q150 220 130 180" stroke="#8b6914" stroke-width="8" stroke-linecap="round" fill="none" style="animation-delay: 0.5s" /> <path class="tree-line" d="M200 250 Q250 220 270 180" stroke="#8b6914" stroke-width="8" stroke-linecap="round" fill="none" style="animation-delay: 0.7s" /> <path class="tree-line" d="M200 220 Q160 190 150 150" stroke="#8b6914" stroke-width="6" stroke-linecap="round" fill="none" style="animation-delay: 0.9s" /> <path class="tree-line" d="M200 220 Q240 190 250 150" stroke="#8b6914" stroke-width="6" stroke-linecap="round" fill="none" style="animation-delay: 1.1s" /> <!-- Foliage clusters --> <circle cx="130" cy="160" r="45" fill="#4a7c59" class="animate-grow" style="animation-delay: 1.3s; opacity: 0" /> <circle cx="270" cy="160" r="45" fill="#5fa37c" class="animate-grow" style="animation-delay: 1.5s; opacity: 0" /> <circle cx="150" cy="120" r="40" fill="#5fa37c" class="animate-grow" style="animation-delay: 1.7s; opacity: 0" /> <circle cx="250" cy="120" r="40" fill="#4a7c59" class="animate-grow" style="animation-delay: 1.9s; opacity: 0" /> <circle cx="200" cy="100" r="50" fill="#2d5a3d" class="animate-grow" style="animation-delay: 2.1s; opacity: 0" /> <circle cx="180" cy="80" r="35" fill="#4a7c59" class="animate-grow" style="animation-delay: 2.3s; opacity: 0" /> <circle cx="220" cy="80" r="35" fill="#5fa37c" class="animate-grow" style="animation-delay: 2.5s; opacity: 0" /> <circle cx="200" cy="60" r="30" fill="#4a7c59" class="animate-grow" style="animation-delay: 2.7s; opacity: 0" /> <!-- Seed at the bottom --> <g transform="translate(200, 370)">
+        <ellipse cx="0" cy="0" rx="15" ry="10" fill="#8b6914" />
+        <path d="M0 -8 Q5 -15 0 -20" stroke="#4a7c59" stroke-width="2" fill="none" />
+       </g> <!-- Small decorative elements --> <circle cx="100" cy="140" r="5" fill="#5fa37c" opacity="0.6" /> <circle cx="300" cy="140" r="5" fill="#5fa37c" opacity="0.6" /> <circle cx="200" cy="40" r="4" fill="#8bbfa1" opacity="0.8" />
+      </svg>
+     </div>
+    </div>
+   </section><!-- Services Section -->
+   <section id="servicios" class="py-24 bg-white relative">
+    <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-sand-50 to-transparent"></div>
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16"><span class="inline-block bg-forest-100 text-forest-600 px-4 py-2 rounded-full text-sm font-medium mb-4"> Mis Servicios </span>
+      <h2 id="services-title" class="font-display text-4xl md:text-5xl font-bold text-forest-700 mb-4">Servicios que hacen crecer tu marca</h2>
+      <p class="text-forest-500/80 text-lg max-w-2xl mx-auto">Cada semilla necesita cuidados especiales. Ofrezco soluciones personalizadas para que tu negocio florezca.</p>
+     </div>
+     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Service 1 -->
+      <div class="card-hover bg-sand-50 rounded-3xl p-8 border border-sand-200 stagger-1 animate-fade-in-up">
+       <div class="w-16 h-16 bg-forest-100 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-forest-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-3">Campañas en Redes Sociales</h3>
+       <p class="text-forest-500/80 leading-relaxed">Diseño y gestiono campañas publicitarias en Facebook, Instagram, TikTok y LinkedIn que convierten audiencias en clientes.</p>
+       <div class="mt-6 flex flex-wrap gap-2"><span class="bg-forest-100 text-forest-600 px-3 py-1 rounded-full text-sm">Meta Ads</span> <span class="bg-forest-100 text-forest-600 px-3 py-1 rounded-full text-sm">TikTok Ads</span>
+       </div>
+      </div><!-- Service 2 -->
+      <div class="card-hover bg-sand-50 rounded-3xl p-8 border border-sand-200 stagger-2 animate-fade-in-up">
+       <div class="w-16 h-16 bg-sand-200 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-sand-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-3">Optimización de Conversiones</h3>
+       <p class="text-forest-500/80 leading-relaxed">Analizo y optimizo tus campañas continuamente para maximizar el retorno de inversión y reducir el coste por adquisición.</p>
+       <div class="mt-6 flex flex-wrap gap-2"><span class="bg-sand-200 text-sand-600 px-3 py-1 rounded-full text-sm">A/B Testing</span> <span class="bg-sand-200 text-sand-600 px-3 py-1 rounded-full text-sm">Analytics</span>
+       </div>
+      </div><!-- Service 3 -->
+      <div class="card-hover bg-sand-50 rounded-3xl p-8 border border-sand-200 stagger-3 animate-fade-in-up">
+       <div class="w-16 h-16 bg-forest-100 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-forest-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-3">Estrategia de Marketing</h3>
+       <p class="text-forest-500/80 leading-relaxed">Desarrollo estrategias integrales de marketing digital adaptadas a tus objetivos y presupuesto específico.</p>
+       <div class="mt-6 flex flex-wrap gap-2"><span class="bg-forest-100 text-forest-600 px-3 py-1 rounded-full text-sm">Planificación</span> <span class="bg-forest-100 text-forest-600 px-3 py-1 rounded-full text-sm">KPIs</span>
+       </div>
+      </div><!-- Service 4 -->
+      <div class="card-hover bg-sand-50 rounded-3xl p-8 border border-sand-200 stagger-4 animate-fade-in-up">
+       <div class="w-16 h-16 bg-sand-200 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-sand-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-3">Retargeting Avanzado</h3>
+       <p class="text-forest-500/80 leading-relaxed">Implemento estrategias de remarketing para recuperar visitantes y convertirlos en clientes fieles de tu marca.</p>
+       <div class="mt-6 flex flex-wrap gap-2"><span class="bg-sand-200 text-sand-600 px-3 py-1 rounded-full text-sm">Pixel Setup</span> <span class="bg-sand-200 text-sand-600 px-3 py-1 rounded-full text-sm">Audiences</span>
+       </div>
+      </div><!-- Service 5 -->
+      <div class="card-hover bg-sand-50 rounded-3xl p-8 border border-sand-200 stagger-3 animate-fade-in-up">
+       <div class="w-16 h-16 bg-forest-100 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-forest-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-3">Informes y Reportes</h3>
+       <p class="text-forest-500/80 leading-relaxed">Reportes claros y detallados del rendimiento de tus campañas con insights accionables para tomar decisiones.</p>
+       <div class="mt-6 flex flex-wrap gap-2"><span class="bg-forest-100 text-forest-600 px-3 py-1 rounded-full text-sm">Dashboards</span> <span class="bg-forest-100 text-forest-600 px-3 py-1 rounded-full text-sm">Insights</span>
+       </div>
+      </div><!-- Service 6 -->
+      <div class="card-hover bg-sand-50 rounded-3xl p-8 border border-sand-200 stagger-4 animate-fade-in-up">
+       <div class="w-16 h-16 bg-sand-200 rounded-2xl flex items-center justify-center mb-6">
+        <svg class="w-8 h-8 text-sand-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+       </div>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-3">Consultoría de Marketing</h3>
+       <p class="text-forest-500/80 leading-relaxed">Asesoramiento personalizado en todas las áreas del marketing digital para potenciar el crecimiento de tu negocio.</p>
+       <div class="mt-6 flex flex-wrap gap-2"><span class="bg-sand-200 text-sand-600 px-3 py-1 rounded-full text-sm">Mentoría</span> <span class="bg-sand-200 text-sand-600 px-3 py-1 rounded-full text-sm">Estrategia</span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Process Section -->
+   <section id="proceso" class="py-24 bg-forest-50 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="text-center mb-16"><span class="inline-block bg-white text-forest-600 px-4 py-2 rounded-full text-sm font-medium mb-4"> Mi Proceso </span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-forest-700 mb-4">De semilla a árbol frondoso</h2>
+      <p class="text-forest-500/80 text-lg max-w-2xl mx-auto">Tu proyecto es una semilla llena de potencial. Mi trabajo es nutrirla hasta convertirla en un árbol que dé frutos.</p>
+     </div>
+     <div class="grid md:grid-cols-4 gap-6 relative"><!-- Connection line -->
+      <div class="hidden md:block absolute top-16 left-[12%] right-[12%] h-1 bg-gradient-to-r from-sand-300 via-forest-300 to-forest-500"></div><!-- Step 1 -->
+      <div class="relative text-center">
+       <div class="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg mb-6 relative z-10">
+        <svg viewbox="0 0 80 80" class="w-16 h-16"><ellipse cx="40" cy="45" rx="20" ry="12" fill="#d4a574" /> <path d="M40 35 Q48 25 40 15" stroke="#4a7c59" stroke-width="3" fill="none" /> <circle cx="40" cy="12" r="4" fill="#5fa37c" />
+        </svg>
+       </div><span class="inline-block bg-sand-300 text-forest-700 w-8 h-8 rounded-full text-sm font-bold leading-8 mb-3">1</span>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-2">La Semilla</h3>
+       <p class="text-forest-500/80 text-sm">Analizamos tu negocio, objetivos y audiencia para plantar la semilla correcta.</p>
+      </div><!-- Step 2 -->
+      <div class="relative text-center">
+       <div class="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg mb-6 relative z-10">
+        <svg viewbox="0 0 80 80" class="w-16 h-16"><rect x="25" y="55" width="30" height="10" rx="2" fill="#8b6914" /> <path d="M40 55 L40 35" stroke="#8b6914" stroke-width="4" /> <circle cx="30" cy="30" r="12" fill="#5fa37c" /> <circle cx="50" cy="30" r="12" fill="#4a7c59" /> <circle cx="40" cy="20" r="10" fill="#2d5a3d" />
+        </svg>
+       </div><span class="inline-block bg-forest-200 text-forest-700 w-8 h-8 rounded-full text-sm font-bold leading-8 mb-3">2</span>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-2">Brote</h3>
+       <p class="text-forest-500/80 text-sm">Creamos las primeras campañas y estrategias para ver los primeros resultados.</p>
+      </div><!-- Step 3 -->
+      <div class="relative text-center">
+       <div class="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg mb-6 relative z-10">
+        <svg viewbox="0 0 80 80" class="w-16 h-16"><path d="M40 65 L40 40" stroke="#8b6914" stroke-width="5" /> <path d="M40 50 Q30 45 25 35" stroke="#8b6914" stroke-width="3" /> <path d="M40 50 Q50 45 55 35" stroke="#8b6914" stroke-width="3" /> <circle cx="25" cy="30" r="14" fill="#5fa37c" /> <circle cx="55" cy="30" r="14" fill="#5fa37c" /> <circle cx="40" cy="22" r="16" fill="#4a7c59" /> <circle cx="40" cy="12" r="10" fill="#2d5a3d" />
+        </svg>
+       </div><span class="inline-block bg-forest-300 text-forest-700 w-8 h-8 rounded-full text-sm font-bold leading-8 mb-3">3</span>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-2">Crecimiento</h3>
+       <p class="text-forest-500/80 text-sm">Optimizamos y escalamos las campañas para maximizar tu crecimiento.</p>
+      </div><!-- Step 4 -->
+      <div class="relative text-center">
+       <div class="w-32 h-32 mx-auto bg-white rounded-full flex items-center justify-center shadow-lg mb-6 relative z-10">
+        <svg viewbox="0 0 80 80" class="w-16 h-16"><path d="M40 70 L40 35" stroke="#8b6914" stroke-width="6" /> <path d="M40 50 Q25 40 18 28" stroke="#8b6914" stroke-width="3" /> <path d="M40 50 Q55 40 62 28" stroke="#8b6914" stroke-width="3" /> <path d="M40 40 Q30 32 28 22" stroke="#8b6914" stroke-width="2" /> <path d="M40 40 Q50 32 52 22" stroke="#8b6914" stroke-width="2" /> <circle cx="18" cy="22" r="12" fill="#5fa37c" /> <circle cx="62" cy="22" r="12" fill="#5fa37c" /> <circle cx="28" cy="16" r="10" fill="#4a7c59" /> <circle cx="52" cy="16" r="10" fill="#4a7c59" /> <circle cx="40" cy="12" r="14" fill="#2d5a3d" /> <!-- Fruits --> <circle cx="22" cy="35" r="4" fill="#e74c3c" /> <circle cx="58" cy="35" r="4" fill="#e74c3c" /> <circle cx="35" cy="25" r="3" fill="#f39c12" />
+        </svg>
+       </div><span class="inline-block bg-forest-500 text-white w-8 h-8 rounded-full text-sm font-bold leading-8 mb-3">4</span>
+       <h3 class="font-display text-xl font-semibold text-forest-700 mb-2">Árbol Frondoso</h3>
+       <p class="text-forest-500/80 text-sm">Tu negocio da frutos: más ventas, más tráfico, más clientes satisfechos.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA Section -->
+   <section class="py-24 bg-gradient-to-br from-forest-600 to-forest-700 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10">
+     <svg class="w-full h-full" viewbox="0 0 100 100" preserveaspectratio="none"><pattern id="leaves" x="0" y="0" width="20" height="20" patternunits="userSpaceOnUse">
+       <path d="M10 0 Q15 5 10 10 Q5 5 10 0" fill="white" />
+      </pattern> <rect width="100" height="100" fill="url(#leaves)" />
+     </svg>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-6">¿Listo para hacer crecer tu negocio?</h2>
+     <p class="text-forest-100 text-xl mb-10 max-w-2xl mx-auto">Cada gran árbol comenzó siendo una pequeña semilla. Es hora de plantar la tuya y verla florecer.</p><a href="#contacto" class="inline-flex items-center gap-3 bg-sand-100 text-forest-700 px-10 py-5 rounded-full font-semibold text-lg hover:bg-white transition-all shadow-xl hover:shadow-2xl"> <span>Plantemos tu semilla</span>
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+      </svg></a>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contacto" class="py-24 bg-sand-50">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div><span class="inline-block bg-forest-100 text-forest-600 px-4 py-2 rounded-full text-sm font-medium mb-4"> Contacto </span>
+       <h2 class="font-display text-4xl md:text-5xl font-bold text-forest-700 mb-6">Hablemos de tu proyecto</h2>
+       <p class="text-forest-500/80 text-lg mb-8 leading-relaxed">Cuéntame sobre tu negocio y tus objetivos. Juntos encontraremos la mejor estrategia para hacer crecer tu marca en redes sociales.</p>
+       <div class="space-y-6">
+        <div class="flex items-center gap-4">
+         <div class="w-14 h-14 bg-forest-100 rounded-2xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-forest-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-sm text-forest-500/60 font-medium">Email</p>
+          <p id="contact-email-display" class="text-forest-700 font-semibold">hola@albacresp.com</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4">
+         <div class="w-14 h-14 bg-sand-200 rounded-2xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-sand-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-sm text-forest-500/60 font-medium">Teléfono</p>
+          <p id="contact-phone-display" class="text-forest-700 font-semibold">+34 600 000 000</p>
+         </div>
+        </div>
+        <div class="flex items-center gap-4">
+         <div class="w-14 h-14 bg-forest-100 rounded-2xl flex items-center justify-center">
+          <svg class="w-6 h-6 text-forest-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-sm text-forest-500/60 font-medium">Ubicación</p>
+          <p class="text-forest-700 font-semibold">Trabajo 100% remoto</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="bg-white rounded-3xl p-8 md:p-10 shadow-xl border border-sand-200">
+       <form id="contact-form" class="space-y-6">
+        <div><label for="name" class="block text-forest-700 font-medium mb-2">Nombre</label> <input type="text" id="name" name="name" required class="w-full px-5 py-4 bg-sand-50 border border-sand-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-300 focus:border-transparent transition-all" placeholder="Tu nombre">
+        </div>
+        <div><label for="email" class="block text-forest-700 font-medium mb-2">Email</label> <input type="email" id="email" name="email" required class="w-full px-5 py-4 bg-sand-50 border border-sand-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-300 focus:border-transparent transition-all" placeholder="tu@email.com">
+        </div>
+        <div><label for="message" class="block text-forest-700 font-medium mb-2">¿Cómo puedo ayudarte?</label> <textarea id="message" name="message" rows="4" required class="w-full px-5 py-4 bg-sand-50 border border-sand-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-forest-300 focus:border-transparent transition-all resize-none" placeholder="Cuéntame sobre tu proyecto..."></textarea>
+        </div><button type="submit" class="w-full bg-forest-500 text-white py-4 px-8 rounded-xl font-semibold hover:bg-forest-600 transition-all flex items-center justify-center gap-2"> <span>Enviar mensaje</span>
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+         </svg></button>
+       </form>
+       <div id="form-success" class="hidden text-center py-8">
+        <div class="w-20 h-20 bg-forest-100 rounded-full flex items-center justify-center mx-auto mb-4">
+         <svg class="w-10 h-10 text-forest-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+         </svg>
+        </div>
+        <h3 class="font-display text-2xl font-semibold text-forest-700 mb-2">¡Mensaje enviado!</h3>
+        <p class="text-forest-500/80">Te responderé lo antes posible. ¡Gracias por tu interés!</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="bg-forest-800 py-12">
+    <div class="max-w-6xl mx-auto px-6">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+       <div class="w-10 h-10 rounded-full bg-forest-600 flex items-center justify-center">
+        <svg class="w-6 h-6 text-sand-100" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C9.5 2 7.5 4 7.5 6.5c0 1.5.7 2.9 1.8 3.8L12 22l2.7-11.7c1.1-.9 1.8-2.3 1.8-3.8C16.5 4 14.5 2 12 2zm0 7c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z" />
+        </svg>
+       </div>
+       
+       <!-- <span class="font-display font-semibold text-sand-100 text-lg">GrowthMedia</span> -->
+      </div>
+      <div class="flex items-center gap-6"><a href="#" class="w-10 h-10 bg-forest-700 rounded-full flex items-center justify-center hover:bg-forest-600 transition-colors" target="_blank" rel="noopener noreferrer">
+        <svg class="w-5 h-5 text-sand-100" fill="currentColor" viewbox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+        </svg></a> <a href="#" class="w-10 h-10 bg-forest-700 rounded-full flex items-center justify-center hover:bg-forest-600 transition-colors" target="_blank" rel="noopener noreferrer">
+        <svg class="w-5 h-5 text-sand-100" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+        </svg></a> <a href="#" class="w-10 h-10 bg-forest-700 rounded-full flex items-center justify-center hover:bg-forest-600 transition-colors" target="_blank" rel="noopener noreferrer">
+        <svg class="w-5 h-5 text-sand-100" fill="currentColor" viewbox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+        </svg></a>
+      </div>
+      <p class="text-forest-400 text-sm">© 2024 GrowthMedia. Todos los derechos reservados.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      hero_title: 'Hago crecer tu negocio',
+      hero_subtitle: 'Especialista en campañas de redes sociales',
+      hero_description: 'Transformo pequeñas semillas en grandes árboles. Tus proyectos merecen crecer con estrategias de marketing digital que generan resultados reales.',
+      services_title: 'Servicios que hacen crecer tu marca',
+      contact_email: 'hola@growthmedia.com',
+      contact_phone: '+34 600 000 000',
+      background_color: '#fefdfb',
+      surface_color: '#ffffff',
+      text_color: '#1e4029',
+      primary_action_color: '#4a7c59',
+      secondary_action_color: '#d4a574'
+    };
+
+    // Initialize Element SDK
+    window.elementSdk.init({
+      defaultConfig,
+      
+      async onConfigChange(config) {
+        const c = { ...defaultConfig, ...config };
+        
+        // Update text content
+        const heroTitle = document.getElementById('hero-title');
+        if (heroTitle) heroTitle.innerHTML = c.hero_title.replace('negocio', '<span class="gradient-text">negocio</span>');
+        
+        const heroSubtitle = document.getElementById('hero-subtitle');
+        if (heroSubtitle) heroSubtitle.textContent = c.hero_subtitle;
+        
+        const heroDescription = document.getElementById('hero-description');
+        if (heroDescription) heroDescription.textContent = c.hero_description;
+        
+        const servicesTitle = document.getElementById('services-title');
+        if (servicesTitle) servicesTitle.textContent = c.services_title;
+        
+        const contactEmail = document.getElementById('contact-email-display');
+        if (contactEmail) contactEmail.textContent = c.contact_email;
+        
+        const contactPhone = document.getElementById('contact-phone-display');
+        if (contactPhone) contactPhone.textContent = c.contact_phone;
+        
+        // Apply colors
+        const appWrapper = document.getElementById('app-wrapper');
+        if (appWrapper) appWrapper.style.backgroundColor = c.background_color;
+        
+        document.querySelectorAll('.bg-white').forEach(el => {
+          el.style.backgroundColor = c.surface_color;
+        });
+        
+        document.querySelectorAll('.text-forest-700, .text-forest-600').forEach(el => {
+          el.style.color = c.text_color;
+        });
+        
+        document.querySelectorAll('.bg-forest-500, .bg-forest-600').forEach(el => {
+          el.style.backgroundColor = c.primary_action_color;
+        });
+        
+        document.querySelectorAll('.bg-sand-200, .bg-sand-300, .border-sand-200').forEach(el => {
+          if (el.classList.contains('bg-sand-200') || el.classList.contains('bg-sand-300')) {
+            el.style.backgroundColor = c.secondary_action_color + '33';
+          }
+        });
+        
+        // Apply font
+        if (c.font_family) {
+          document.querySelectorAll('.font-display').forEach(el => {
+            el.style.fontFamily = `${c.font_family}, 'Playfair Display', serif`;
+          });
+          document.querySelectorAll('.font-body').forEach(el => {
+            el.style.fontFamily = `${c.font_family}, 'Outfit', sans-serif`;
+          });
+        }
+        
+        // Apply font size
+        if (c.font_size) {
+          const baseSize = c.font_size;
+          document.querySelectorAll('h1').forEach(el => el.style.fontSize = `${baseSize * 3}px`);
+          document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${baseSize * 2.5}px`);
+          document.querySelectorAll('h3').forEach(el => el.style.fontSize = `${baseSize * 1.25}px`);
+          document.querySelectorAll('p, span, a').forEach(el => {
+            if (!el.closest('h1') && !el.closest('h2') && !el.closest('h3')) {
+              el.style.fontSize = `${baseSize}px`;
+            }
+          });
+        }
+      },
+      
+      mapToCapabilities(config) {
+        const c = { ...defaultConfig, ...config };
+        return {
+          recolorables: [
+            {
+              get: () => c.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => c.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => c.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => c.primary_action_color,
+              set: (value) => window.elementSdk.setConfig({ primary_action_color: value })
+            },
+            {
+              get: () => c.secondary_action_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_action_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => c.font_family || 'Playfair Display',
+            set: (value) => window.elementSdk.setConfig({ font_family: value })
+          },
+          fontSizeable: {
+            get: () => c.font_size || 16,
+            set: (value) => window.elementSdk.setConfig({ font_size: value })
+          }
+        };
+      },
+      
+      mapToEditPanelValues(config) {
+        const c = { ...defaultConfig, ...config };
+        return new Map([
+          ['hero_title', c.hero_title],
+          ['hero_subtitle', c.hero_subtitle],
+          ['hero_description', c.hero_description],
+          ['services_title', c.services_title],
+          ['contact_email', c.contact_email],
+          ['contact_phone', c.contact_phone]
+        ]);
+      }
+    });
+
+    // Contact form handling
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const form = this;
+      const successMessage = document.getElementById('form-success');
+      
+      // Simulate form submission
+      form.classList.add('hidden');
+      successMessage.classList.remove('hidden');
+      
+      // Reset after 5 seconds
+      setTimeout(() => {
+        form.reset();
+        form.classList.remove('hidden');
+        successMessage.classList.add('hidden');
+      }, 5000);
+    });
+
+    // Smooth scroll for navigation
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Intersection Observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.stagger-1, .stagger-2, .stagger-3, .stagger-4').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ce6438d975f2171',t:'MTc3MTE3MzgwMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
